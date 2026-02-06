@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Firefly Wishes - A BKLM Story</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Sound toggle -->
+    <button id="soundToggle" class="sound-btn" aria-label="Toggle sound">
+        <span class="sound-on">🔊</span>
+        <span class="sound-off">🔇</span>
+    </button>
+
+    <!-- Main container -->
+    <div id="storyContainer" class="story-container">
+        
+        <!-- Title Screen -->
+        <section id="titleScreen" class="scene active">
+            <div class="parallax-bg stars-bg"></div>
+            <div class="parallax-mid moon-glow"></div>
+            <div class="fireflies-container" id="titleFireflies"></div>
+            
+            <div class="title-content">
+                <h1 class="story-title">
+                    <span class="title-line">Firefly</span>
+                    <span class="title-line glow">Wishes</span>
+                </h1>
+                <p class="subtitle">A Baby Korn & Little Martin Story</p>
+                <button id="startBtn" class="magic-btn">
+                    <span class="btn-text">✨ Begin the Magic ✨</span>
+                    <span class="btn-sparkle"></span>
+                </button>
+            </div>
+            
+            <div class="grass-silhouette"></div>
+        </section>
+
+        <!-- Scene 1: The Garden at Twilight -->
+        <section id="scene1" class="scene">
+            <div class="parallax-bg twilight-sky"></div>
+            <div class="parallax-mid clouds-layer"></div>
+            <div class="scene-content">
+                <div class="story-image-container">
+                    <img src="scene1.jpg" alt="Baby Korn and Little Martin in the garden at twilight" class="story-image" id="scene1Img">
+                    <div class="image-sparkles"></div>
+                </div>
+                <div class="text-box">
+                    <p class="story-text" id="text1"></p>
+                </div>
+            </div>
+            <div class="fireflies-container" id="scene1Fireflies"></div>
+            <button class="next-btn" data-next="scene2">
+                <span>Continue</span>
+                <span class="arrow">→</span>
+            </button>
+        </section>
+
+        <!-- Scene 2: Discovering the Fireflies -->
+        <section id="scene2" class="scene">
+            <div class="parallax-bg night-sky"></div>
+            <div class="stars-layer"></div>
+            <div class="scene-content">
+                <div class="story-image-container magical">
+                    <img src="scene2.jpg" alt="Baby Korn reaching for a glowing firefly" class="story-image" id="scene2Img">
+                    <div class="image-glow"></div>
+                </div>
+                <div class="text-box">
+                    <p class="story-text" id="text2"></p>
+                </div>
+            </div>
+            <div class="fireflies-container interactive" id="scene2Fireflies">
+                <p class="hint-text">✨ Tap the fireflies! ✨</p>
+            </div>
+            <div class="wish-counter" id="wishCounter">
+                <span class="wish-jar">🫙</span>
+                <span class="wish-count">0</span> / 5 wishes caught
+            </div>
+            <button class="next-btn hidden" id="scene2Next" data-next="scene3">
+                <span>Make a Wish</span>
+                <span class="arrow">✨</span>
+            </button>
+        </section>
+
+        <!-- Scene 3: The Wish -->
+        <section id="scene3" class="scene">
+            <div class="parallax-bg deep-night"></div>
+            <div class="stars-layer bright"></div>
+            <div class="scene-content centered">
+                <div class="story-image-container glowing">
+                    <img src="scene3.jpg" alt="Baby Korn and Little Martin holding hands under the stars" class="story-image" id="scene3Img">
+                    <div class="magic-circle"></div>
+                </div>
+                <div class="text-box wish-reveal">
+                    <p class="story-text" id="text3"></p>
+                </div>
+            </div>
+            <div class="fireflies-container celebration" id="scene3Fireflies"></div>
+            <button class="next-btn" data-next="ending">
+                <span>And so...</span>
+                <span class="arrow">💫</span>
+            </button>
+        </section>
+
+        <!-- Ending Screen -->
+        <section id="ending" class="scene">
+            <div class="parallax-bg sunrise-sky"></div>
+            <div class="sun-rays"></div>
+            <div class="ending-content">
+                <div class="heart-container">
+                    <div class="heart pulse">💕</div>
+                </div>
+                <h2 class="ending-text">
+                    And from that night on,<br>
+                    whenever they saw a firefly,<br>
+                    they remembered their wish...
+                </h2>
+                <p class="ending-message">
+                    <em>"To always be best friends,<br>
+                    no matter how far apart."</em>
+                </p>
+                <div class="credits">
+                    <p>Made with love for</p>
+                    <p class="names">Korn & Martin 💕</p>
+                </div>
+                <button id="replayBtn" class="magic-btn replay">
+                    <span class="btn-text">🌟 Read Again 🌟</span>
+                </button>
+            </div>
+            <div class="fireflies-container finale" id="endingFireflies"></div>
+        </section>
+    </div>
+
+    <!-- Audio elements -->
+    <audio id="bgMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-sleepy-cat-135.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="sparkleSound">
+        <source src="https://assets.mixkit.co/active_storage/sfx/2580/2580-preview.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="magicSound">
+        <source src="https://assets.mixkit.co/active_storage/sfx/1164/1164-preview.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
